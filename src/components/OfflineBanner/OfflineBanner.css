@@ -1,0 +1,142 @@
+
+.offline-banner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  box-sizing: border-box;
+  font-family: inherit;
+  animation: banner-appear 0.25s ease-out;
+}
+
+.banner-offline {
+  background: #fff7ed;
+  border-color: #fed7aa;
+  color: #9a3412;
+}
+
+.banner-success {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #166534;
+}
+
+.banner-error {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.banner-icon {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.banner-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.banner-content h3 {
+  margin: 0 0 5px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.banner-content p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+.retry-button {
+  border: none;
+  border-radius: 9px;
+  padding: 11px 19px;
+  background: #1e293b;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+
+.retry-button:hover:not(:disabled) {
+  background: #334155;
+  transform: translateY(-1px);
+}
+
+.retry-button:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+.retry-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.loading-spinner {
+  width: 19px;
+  height: 19px;
+  border: 3px solid #fed7aa;
+  border-top-color: #c2410c;
+  border-radius: 50%;
+  animation: spinner-rotate 0.8s linear infinite;
+}
+
+@keyframes spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes banner-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .offline-banner {
+    flex-wrap: wrap;
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .banner-content {
+    flex: 1 1 calc(100% - 55px);
+  }
+
+  .retry-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .offline-banner,
+  .loading-spinner,
+  .retry-button {
+    animation: none;
+    transition: none;
+  }
+}
